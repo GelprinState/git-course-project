@@ -61,6 +61,22 @@ public final class Journal {
         List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
         return Collections.unmodifiableList(lines);
     }
+    public List<String> list(int limit) throws IOException {
+        if (limit <= 0) {
+            throw new IllegalArgumentException("Limit must be a positive integer.");
+        }
+        if (!Files.exists(file)) {
+            return Collections.emptyList();
+        }
+
+        List<String> lines = Files.readAllLines(file, StandardCharsets.UTF_8);
+
+        if (lines.size() <= limit) {
+            return Collections.unmodifiableList(lines);
+        }
+
+        return Collections.unmodifiableList(lines.subList(lines.size() - limit, lines.size()));
+    }
 
     public List<String> search(LocalDate date) throws IOException {
         Objects.requireNonNull(date);
@@ -82,4 +98,5 @@ public final class Journal {
         }
         return Collections.unmodifiableList(matches);
     }
+
 }
